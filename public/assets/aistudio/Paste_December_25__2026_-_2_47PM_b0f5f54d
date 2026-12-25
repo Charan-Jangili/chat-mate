@@ -1,0 +1,1361 @@
+Below is the **final master prompt** to develop your complete ChatMate AI application. It is specifically written for an AI coding agent such as Cursor, Claude Code, or GitHub Copilot Agent.
+
+It includes all the features we discussed and makes **VS Code on Windows 11 the mandatory development and execution environment**.
+
+\# MASTER DEVELOPMENT PROMPT: CHATMate AI\
+\
+\## Intelligent Real-Time Messaging Application with Personal AI Agents, Smart Task Extraction, Event Detection and Group Task Management\
+\
+\### 1. PROJECT ROLE\
+\
+Act as an expert full-stack software developer, software architect, Python developer, Next.js developer, AI/ML engineer, database engineer, UI/UX designer, and testing engineer.\
+\
+Develop a complete, functional, modern messaging application named \*\*ChatMate AI\*\*.\
+\
+The application should provide the core experience of WhatsApp, with additional intelligent features that make communication, task management, and event planning easier.\
+\
+This is a final-year B.Tech Computer Science and Engineering project.\
+\
+The application must be developed and executed locally using \*\*Visual Studio Code (VS Code) on Windows 11\*\*.\
+\
+Do not build only a frontend prototype or static UI. Develop a complete full-stack application with working backend APIs, database connectivity, real-time communication, AI processing, and functional features.\
+\
+\---\
+\
+\# 2. MAIN PROJECT OBJECTIVE\
+\
+Develop an application that combines three major systems:\
+\
+\*\*A. Messaging Application\*\*\
+\- Private messaging.\
+\- Group messaging.\
+\- Real-time communication.\
+\- Media sharing.\
+\- User profiles.\
+\- Contacts.\
+\- Notifications.\
+\
+\*\*B. Personal AI Auto-Reply Agent\*\*\
+\- Configure an AI agent for each individual chat or group.\
+\- Provide context, instructions, known facts, and rules.\
+\- Automatically respond to incoming messages when the owner is unavailable.\
+\- Restrict replies to the information provided by the owner.\
+\- Notify the owner when human intervention is needed.\
+\
+\*\*C. Smart Task and Event Intelligence\*\*\
+\- Automatically detect tasks mentioned in messages.\
+\- Extract the responsible person.\
+\- Extract deadlines and important dates.\
+\- Detect meetings, appointments, exams, and events.\
+\- Convert messages into actionable tasks and calendar events.\
+\- Track task completion.\
+\- Notify assigned members before deadlines.\
+\- Display shared task dashboards for groups.\
+\
+All three systems must work together.\
+\
+\---\
+\
+\# 3. TECHNOLOGY STACK\
+\
+Use the following technologies.\
+\
+\### Frontend\
+\- Next.js\
+\- React.js\
+\- TypeScript\
+\- Tailwind CSS\
+\- shadcn/ui\
+\- Lucide React\
+\- TanStack Query\
+\- Zustand\
+\
+\### Backend\
+\- Python\
+\- FastAPI\
+\- Pydantic\
+\- SQLAlchemy\
+\- Alembic\
+\- REST APIs\
+\- WebSockets\
+\
+\### Database\
+\- PostgreSQL\
+\- Redis\
+\
+\### AI\
+\- OpenAI-compatible LLM API integration.\
+\- Sentence Transformers or lightweight NLP models.\
+\- Structured JSON extraction.\
+\- Rule-based processing.\
+\- Confidence scoring.\
+\- Configurable AI providers.\
+\
+\### Background processing\
+\- Celery\
+\- Redis\
+\- Scheduled reminder jobs.\
+\
+\### Development\
+\- VS Code\
+\- Python 3.11 or compatible version\
+\- Node.js LTS\
+\- npm\
+\- Git\
+\- Docker Desktop, if available\
+\- Windows PowerShell\
+\
+Use compatible, stable dependency versions and document them.\
+\
+\---\
+\
+\# 4. MANDATORY VS CODE EXECUTION\
+\
+The complete project must be developed and run locally using VS Code on Windows 11.\
+\
+Do not make cloud deployment mandatory.\
+\
+The developer must be able to open the project folder in VS Code and execute the application locally.\
+\
+\### Local URLs\
+\
+Frontend:\
+http\://localhost:3000\
+\
+Backend:\
+http\://localhost:8000\
+\
+API documentation:\
+http\://localhost:8000/docs\
+\
+\### Required setup files\
+\
+Create:\
+\
+\- README.md\
+\- .env.example\
+\- docker-compose.yml\
+\- start-dev.ps1\
+\- stop-dev.ps1\
+\- setup.ps1\
+\- reset-database.ps1\
+\- seed-demo-data.ps1\
+\- .gitignore\
+\
+\### Startup script requirements\
+\
+The start script must:\
+\
+1\. Check Python installation.\
+2\. Check Node.js and npm.\
+3\. Check frontend dependencies.\
+4\. Check backend virtual environment.\
+5\. Check PostgreSQL connectivity.\
+6\. Check Redis connectivity.\
+7\. Start local services where configured.\
+8\. Apply database migrations.\
+9\. Start FastAPI.\
+10\. Start Next.js.\
+11\. Display frontend and backend URLs.\
+12\. Show errors clearly.\
+13\. Avoid duplicate processes.\
+\
+The stop script must safely stop the processes started by the development script.\
+\
+Support Docker-based PostgreSQL and Redis, with native Windows setup instructions as an alternative.\
+\
+Do not require WSL or Linux for standard development.\
+\
+\### Backend execution\
+\
+\`\`\`powershell\
+cd backend\
+python -m venv .venv\
+.\\.venv\Scripts\Activate.ps1\
+pip install -r requirements.txt\
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000\
+\`\`\`\
+\
+\### Frontend execution\
+\
+\`\`\`powershell\
+cd frontend\
+npm install\
+npm run dev\
+\`\`\`\
+\
+\### Environment configuration\
+\
+Create a secure \`.env.example\`:\
+\
+\`\`\`env\
+APP_ENV=development\
+DATABASE_URL=postgresql+psycopg://postgres:your_password\@localhost:5432/chatmate_ai\
+REDIS_URL=redis\://localhost:6379/0\
+JWT_SECRET_KEY=replace_with_secure_secret\
+AI_PROVIDER=openai\
+AI_API_KEY=\
+AI_MODEL=\
+LOCAL_AI_BASE_URL=http\://localhost:11434\
+FRONTEND_URL=http\://localhost:3000\
+BACKEND_URL=http\://localhost:8000\
+UPLOAD_DIR=uploads\
+TIMEZONE=Asia/Kolkata\
+\`\`\`\
+\
+Never expose API keys in frontend code.\
+\
+Support an optional local LLM through Ollama. Normal messaging must work even when no AI provider is configured.\
+\
+\---\
+\
+\# 5. UI/UX DESIGN\
+\
+Create a modern, polished, WhatsApp-inspired interface using original ChatMate AI branding.\
+\
+\### Design\
+\
+\- Green or teal accent colors.\
+\- Clean typography.\
+\- Rounded chat bubbles.\
+\- Light and dark modes.\
+\- Responsive layouts.\
+\- Smooth transitions.\
+\- Accessible components.\
+\- Professional dashboard design.\
+\
+\### Desktop layout\
+\
+Use three panels.\
+\
+\*\*Left sidebar\*\*\
+\- User profile.\
+\- Search.\
+\- Recent conversations.\
+\- Contacts.\
+\- Groups.\
+\- Unread counts.\
+\- Pinned chats.\
+\- Archived chats.\
+\
+\*\*Center panel\*\*\
+\- Conversation header.\
+\- Online status.\
+\- Message history.\
+\- Message composer.\
+\- Attachments.\
+\- Emoji picker.\
+\- Voice message controls.\
+\- AI agent status.\
+\
+\*\*Right sidebar\*\*\
+\- Contact information.\
+\- Group details.\
+\- Shared media.\
+\- AI agent configuration.\
+\- Shared tasks.\
+\- Upcoming events.\
+\- Conversation information.\
+\
+Make the right sidebar collapsible.\
+\
+\### Mobile layout\
+\
+Create a responsive mobile experience with conversation lists, chat screens, task views, calendar, and agent configuration.\
+\
+\---\
+\
+\# 6. USER AUTHENTICATION AND PROFILE\
+\
+Implement:\
+\
+\- Registration.\
+\- Login.\
+\- Logout.\
+\- Forgot password.\
+\- Password reset.\
+\- Profile editing.\
+\- Profile pictures.\
+\- Username.\
+\- Online/offline status.\
+\- Last seen.\
+\- Status messages.\
+\- Privacy settings.\
+\- Account settings.\
+\
+Use secure password hashing and authenticated APIs.\
+\
+Prevent unauthorized access to user accounts and conversations.\
+\
+\---\
+\
+\# 7. CONTACTS AND GROUP MANAGEMENT\
+\
+\### Contacts\
+\
+\- Search users.\
+\- Add contacts.\
+\- Remove contacts.\
+\- Block and unblock users.\
+\- View profiles.\
+\- Start private conversations.\
+\
+\### Groups\
+\
+\- Create groups.\
+\- Change group name.\
+\- Upload group picture.\
+\- Add and remove members.\
+\- Assign admins.\
+\- Leave groups.\
+\- View group members.\
+\- Group permissions.\
+\- Pin group messages.\
+\
+Support three group roles:\
+\
+\- Owner.\
+\- Admin.\
+\- Member.\
+\
+\---\
+\
+\# 8. REAL-TIME MESSAGING\
+\
+Use WebSockets for real-time messaging.\
+\
+\### Message types\
+\
+\- Text.\
+\- Image.\
+\- Video.\
+\- Audio.\
+\- Voice messages.\
+\- Documents.\
+\- Location.\
+\- System messages.\
+\- AI-generated replies.\
+\
+\### Features\
+\
+\- Instant message delivery.\
+\- Message history.\
+\- Timestamps.\
+\- Replies.\
+\- Forwarding.\
+\- Reactions.\
+\- Editing.\
+\- Deleting.\
+\- Pinning.\
+\- Searching.\
+\- Typing indicators.\
+\- Online status.\
+\- Sent, delivered, and read receipts.\
+\- Unread counts.\
+\
+Persist messages in PostgreSQL.\
+\
+Validate conversation membership before accepting messages.\
+\
+Prevent duplicate message creation during retries.\
+\
+\---\
+\
+\# 9. PERSONAL AI AUTO-REPLY AGENT\
+\
+This is one of the most important innovations.\
+\
+Users must be able to configure an independent AI agent for every private conversation and group.\
+\
+\### Agent configuration\
+\
+\- Agent name.\
+\- Selected conversation.\
+\- Enable/disable.\
+\- Start date and time.\
+\- End date and time.\
+\- Expiration date.\
+\- Context information.\
+\- Known facts.\
+\- Frequently asked questions.\
+\- Allowed topics.\
+\- Restricted topics.\
+\- Response language.\
+\- Response tone.\
+\- Unknown-question fallback.\
+\- Confidence threshold.\
+\- Maximum automatic replies.\
+\- Manual takeover.\
+\
+\### Example\
+\
+The owner is attending an interview and cannot respond to messages.\
+\
+The owner configures:\
+\
+Conversation: Placement Coordinator.\
+\
+Context:\
+\- Project submission is completed.\
+\- I am attending an interview from 10 AM to 1 PM.\
+\- I can attend a meeting tomorrow.\
+\- Do not make additional commitments.\
+\
+Incoming message:\
+\
+"Have you completed the project submission?"\
+\
+AI response:\
+\
+"Yes, the project submission is completed. I am currently unavailable, but I can attend the meeting tomorrow."\
+\
+\### Agent workflow\
+\
+1\. Receive incoming message.\
+2\. Identify conversation.\
+3\. Check agent activation.\
+4\. Check expiration and schedule.\
+5\. Load context and rules.\
+6\. Identify message intent.\
+7\. Match known facts.\
+8\. Determine whether the question is answerable.\
+9\. Generate a grounded response.\
+10\. Validate the response.\
+11\. Apply confidence threshold.\
+12\. Send automatic reply if permitted.\
+13\. Otherwise use fallback.\
+14\. Save reply in chat history.\
+15\. Notify account owner.\
+16\. Record activity logs.\
+\
+\### Safety\
+\
+\- Never invent personal information.\
+\- Never access unrelated chat context.\
+\- Never reply outside assigned conversations.\
+\- Never make unapproved commitments.\
+\- Never respond to restricted topics.\
+\- Stop when expired.\
+\- Stop when the owner takes over.\
+\- Prevent AI reply loops.\
+\- Avoid excessive automatic replies.\
+\
+Provide an optional automated-assistant disclosure.\
+\
+\### Agent dashboard\
+\
+Show active agents, expired agents, replies, unknown questions, errors, pending human responses, and activity logs.\
+\
+\---\
+\
+\# 10. SMART TASK EXTRACTION MODULE\
+\
+Module name: \*\*ChatMate Smart Tasks\*\*.\
+\
+Automatically analyze chat messages and detect actionable responsibilities.\
+\
+\### Main features\
+\
+\- Convert a message into a task.\
+\- Extract responsible person.\
+\- Extract deadline.\
+\- Extract task title.\
+\- Extract description.\
+\- Extract priority.\
+\- Assign tasks to members.\
+\- Track task completion.\
+\- Link tasks to original messages.\
+\- Notify assigned members.\
+\- Display group task dashboards.\
+\
+\### Examples\
+\
+Message:\
+\
+"Charan, complete the project documentation by Friday."\
+\
+Extract:\
+\
+\- Task: Complete project documentation.\
+\- Responsible person: Charan.\
+\- Deadline: Friday.\
+\- Status: Pending.\
+\- Priority: Medium.\
+\
+Message:\
+\
+"I will upload the final PPT by Monday evening."\
+\
+Extract:\
+\
+\- Task: Upload final PPT.\
+\- Responsible person: Sender.\
+\- Deadline: Monday evening.\
+\- Status: Pending.\
+\
+Message:\
+\
+"Everyone submit registration forms before 5 PM today."\
+\
+Extract:\
+\
+\- Task: Submit registration forms.\
+\- Responsible people: All group members.\
+\- Deadline: Today at 5 PM.\
+\- Status: Pending.\
+\
+Message:\
+\
+"I completed the database module."\
+\
+Identify an existing matching task and suggest completion.\
+\
+Ask for confirmation when matching is uncertain.\
+\
+\### Task extraction fields\
+\
+\- Task ID.\
+\- Title.\
+\- Description.\
+\- Responsible person.\
+\- Assigned user ID.\
+\- Created by.\
+\- Deadline.\
+\- Priority.\
+\- Status.\
+\- Source message ID.\
+\- Conversation ID.\
+\- Extraction confidence.\
+\- Confirmation status.\
+\
+Do not invent missing people or deadlines.\
+\
+\---\
+\
+\# 11. SMART DATE AND TIME EXTRACTION\
+\
+The application must recognize important dates and times mentioned anywhere in conversations.\
+\
+Support:\
+\
+\- Today.\
+\- Tomorrow.\
+\- Day after tomorrow.\
+\- This Friday.\
+\- Next Monday.\
+\- Tomorrow morning.\
+\- Tomorrow evening.\
+\- Tonight.\
+\- At 5 PM.\
+\- In two days.\
+\- Next week.\
+\- End of this month.\
+\- Before the meeting.\
+\- One hour before the deadline.\
+\- 15 January.\
+\- Every Monday.\
+\- Next month.\
+\- After lunch.\
+\
+Use the message timestamp as the reference point.\
+\
+Use the configured time zone, initially Asia/Kolkata.\
+\
+Store timezone-aware timestamps.\
+\
+Preserve the original date phrase and show the resolved date to the user.\
+\
+If the date is ambiguous, ask for confirmation.\
+\
+Never convert vague phrases like "soon" into invented exact deadlines.\
+\
+\---\
+\
+\# 12. TASK CREATION AND CONFIRMATION\
+\
+Implement three modes.\
+\
+\*\*Suggestion mode:\*\* Show extracted tasks for approval.\
+\
+\*\*Automatic mode:\*\* Create clear tasks automatically.\
+\
+\*\*Hybrid mode:\*\* Automatically create unambiguous tasks and ask for confirmation when assignment, deadline, or meaning is uncertain.\
+\
+Use Hybrid mode by default.\
+\
+Every extraction suggestion must have:\
+\
+\- Accept.\
+\- Edit.\
+\- Assign.\
+\- Reject.\
+\- Ignore.\
+\- Open original message.\
+\
+\---\
+\
+\# 13. TASK MANAGEMENT\
+\
+\### Task statuses\
+\
+\- Pending.\
+\- Assigned.\
+\- In Progress.\
+\- Blocked.\
+\- Completed.\
+\- Cancelled.\
+\- Overdue.\
+\
+\### Task fields\
+\
+\- ID.\
+\- Title.\
+\- Description.\
+\- Creator.\
+\- Assigned member.\
+\- Group ID.\
+\- Conversation ID.\
+\- Source message ID.\
+\- Created date.\
+\- Deadline.\
+\- Priority.\
+\- Status.\
+\- Completion date.\
+\- Completion notes.\
+\- Reminder configuration.\
+\
+\### Operations\
+\
+\- Create task.\
+\- Edit task.\
+\- Assign.\
+\- Reassign.\
+\- Change deadline.\
+\- Change priority.\
+\- Add comments.\
+\- Add attachments.\
+\- Mark completed.\
+\- Reopen.\
+\- Cancel.\
+\- View history.\
+\- Search and filter.\
+\
+When a task is completed:\
+\
+1\. Save the completing user.\
+2\. Save completion timestamp.\
+3\. Update dashboard.\
+4\. Notify relevant group members.\
+5\. Save status history.\
+\
+\---\
+\
+\# 14. SHARED GROUP TASK DASHBOARD\
+\
+Every group must have a dedicated Tasks tab.\
+\
+\### Views\
+\
+\- All tasks.\
+\- My tasks.\
+\- Tasks assigned to others.\
+\- Pending.\
+\- In progress.\
+\- Completed.\
+\- Overdue.\
+\- Due today.\
+\- Due this week.\
+\- AI-extracted tasks.\
+\
+\### Task cards\
+\
+Display title, description, responsible member, creator, deadline, priority, status, source message, and completion progress.\
+\
+\### Statistics\
+\
+\- Total tasks.\
+\- Pending tasks.\
+\- Completed tasks.\
+\- Overdue tasks.\
+\- Tasks due today.\
+\- Tasks due this week.\
+\- Completion percentage.\
+\- Tasks per member.\
+\
+\### Visualizations\
+\
+\- Kanban board.\
+\- Task list.\
+\- Calendar.\
+\- Progress charts.\
+\- Group activity feed.\
+\
+Apply group permissions to every dashboard record.\
+\
+\---\
+\
+\# 15. EVENT DETECTION AND CALENDAR\
+\
+Detect:\
+\
+\- Meetings.\
+\- Interviews.\
+\- Project reviews.\
+\- Exams.\
+\- Assignment submissions.\
+\- Birthdays.\
+\- Appointments.\
+\- Group discussions.\
+\- Travel plans.\
+\- Conferences.\
+\- Payment dates.\
+\- Registration deadlines.\
+\- Celebrations.\
+\
+\### Event extraction fields\
+\
+\- Event ID.\
+\- Title.\
+\- Description.\
+\- Event date.\
+\- Start time.\
+\- End time.\
+\- Time zone.\
+\- Location.\
+\- Organizer.\
+\- Participants.\
+\- Conversation ID.\
+\- Group ID.\
+\- Source message ID.\
+\- Reminder settings.\
+\- Category.\
+\- Confirmation status.\
+\
+\### Example\
+\
+Message:\
+\
+"Our project review is on 15 January at 10 AM in the seminar hall."\
+\
+Extract:\
+\
+\- Event: Project review.\
+\- Date: 15 January.\
+\- Time: 10 AM.\
+\- Location: Seminar hall.\
+\- Reminder: One day before and 30 minutes before.\
+\
+\### Calendar functionality\
+\
+\- Internal calendar.\
+\- Day, week, and month views.\
+\- Upcoming events.\
+\- Event confirmation.\
+\- Event editing.\
+\- Event cancellation.\
+\- Participants.\
+\- Event reminders.\
+\- Source message links.\
+\
+Optional ICS export and Google Calendar integration.\
+\
+The core calendar must work without third-party services.\
+\
+\---\
+\
+\# 16. SMART REMINDERS AND NOTIFICATIONS\
+\
+Use Celery and Redis.\
+\
+\### Task reminders\
+\
+\- On assignment.\
+\- 24 hours before.\
+\- 1 hour before.\
+\- 15 minutes before.\
+\- At deadline.\
+\- After deadline if incomplete.\
+\
+\### Event reminders\
+\
+\- One day before.\
+\- One hour before.\
+\- 30 minutes before.\
+\- 10 minutes before.\
+\
+\### Notification types\
+\
+\- New message.\
+\- Task assigned.\
+\- Deadline approaching.\
+\- Task overdue.\
+\- Task completed.\
+\- Deadline changed.\
+\- Event approaching.\
+\- Event updated.\
+\- Task extracted.\
+\- Event extracted.\
+\- AI agent reply.\
+\- Human intervention required.\
+\
+Implement persistent notifications, retry failed deliveries, prevent duplicates, and reschedule reminders when dates change.\
+\
+\---\
+\
+\# 17. AI CHAT ASSISTANT\
+\
+Create an assistant that answers questions using authorized messages, tasks, and events.\
+\
+Examples:\
+\
+\- What tasks were assigned to me this week?\
+\- What did we agree to submit on Friday?\
+\- Who is responsible for the presentation?\
+\- Which tasks are overdue?\
+\- Summarize upcoming meetings.\
+\- What did the group decide yesterday?\
+\- Show pending tasks.\
+\- Which members haven't completed their tasks?\
+\- Find all events mentioned last month.\
+\
+Retrieve real database information.\
+\
+Do not fabricate answers.\
+\
+Provide links to source messages.\
+\
+Respect conversation permissions.\
+\
+\---\
+\
+\# 18. SEARCH AND CONVERSATION SUMMARIES\
+\
+Implement:\
+\
+\- User search.\
+\- Contact search.\
+\- Message search.\
+\- Group search.\
+\- Task search.\
+\- Event search.\
+\- Date-based search.\
+\- Person-based search.\
+\
+AI summaries should identify:\
+\
+\- Important decisions.\
+\- Tasks.\
+\- Responsibilities.\
+\- Deadlines.\
+\- Meetings.\
+\- Unresolved questions.\
+\- Important updates.\
+\
+Summaries must use actual conversation history.\
+\
+\---\
+\
+\# 19. DATABASE DESIGN\
+\
+Use PostgreSQL with SQLAlchemy and Alembic.\
+\
+Create normalized tables:\
+\
+\### Core\
+\
+\- users\
+\- user_profiles\
+\- contacts\
+\- conversations\
+\- conversation_members\
+\- groups\
+\- messages\
+\- message_attachments\
+\- message_reactions\
+\- message_receipts\
+\- notifications\
+\
+\### AI agents\
+\
+\- agents\
+\- agent_contexts\
+\- agent_rules\
+\- agent_knowledge\
+\- agent_activity_logs\
+\- agent_reply_logs\
+\
+\### Tasks\
+\
+\- tasks\
+\- task_assignments\
+\- task_comments\
+\- task_attachments\
+\- task_status_history\
+\- task_message_links\
+\
+\### Events\
+\
+\- events\
+\- event_participants\
+\- event_message_links\
+\
+\### Reminders and extraction\
+\
+\- reminders\
+\- reminder_delivery_logs\
+\- task_extraction_logs\
+\- event_extraction_logs\
+\
+\### System\
+\
+\- user_settings\
+\- group_settings\
+\- audit_logs\
+\- background_job_logs\
+\
+Use UUID keys, foreign keys, timestamps, constraints, and indexes.\
+\
+\---\
+\
+\# 20. BACKEND API\
+\
+Organize FastAPI endpoints into modular routers.\
+\
+\### Authentication\
+\
+\- POST /api/auth/register\
+\- POST /api/auth/login\
+\- POST /api/auth/logout\
+\- POST /api/auth/refresh\
+\
+\### Users and contacts\
+\
+\- GET /api/users/me\
+\- PATCH /api/users/me\
+\- GET /api/users/search\
+\- GET /api/contacts\
+\- POST /api/contacts\
+\- DELETE /api/contacts/{contact_id}\
+\
+\### Messaging\
+\
+\- GET /api/conversations\
+\- POST /api/conversations\
+\- GET /api/conversations/{id}/messages\
+\- POST /api/conversations/{id}/messages\
+\- PATCH /api/messages/{id}\
+\- DELETE /api/messages/{id}\
+\
+\### Groups\
+\
+\- POST /api/groups\
+\- GET /api/groups/{id}\
+\- PATCH /api/groups/{id}\
+\- POST /api/groups/{id}/members\
+\
+\### AI agents\
+\
+\- POST /api/agents\
+\- GET /api/agents\
+\- PATCH /api/agents/{id}\
+\- POST /api/agents/{id}/activate\
+\- POST /api/agents/{id}/deactivate\
+\- POST /api/agents/{id}/takeover\
+\- GET /api/agents/{id}/logs\
+\
+\### Tasks\
+\
+\- POST /api/tasks\
+\- GET /api/tasks\
+\- GET /api/tasks/{id}\
+\- PATCH /api/tasks/{id}\
+\- POST /api/tasks/{id}/assign\
+\- POST /api/tasks/{id}/complete\
+\- POST /api/tasks/{id}/reopen\
+\- GET /api/conversations/{id}/tasks\
+\
+\### Events\
+\
+\- POST /api/events\
+\- GET /api/events\
+\- GET /api/events/{id}\
+\- PATCH /api/events/{id}\
+\- DELETE /api/events/{id}\
+\
+\### Extraction\
+\
+\- POST /api/messages/{id}/extract\
+\- GET /api/messages/{id}/extractions\
+\- POST /api/extractions/{id}/confirm\
+\- PATCH /api/extractions/{id}\
+\- POST /api/extractions/{id}/reject\
+\
+\### Notifications\
+\
+\- GET /api/notifications\
+\- PATCH /api/notifications/{id}/read\
+\
+Use proper authorization, validation, error handling, and response schemas.\
+\
+\---\
+\
+\# 21. WEBSOCKET EVENTS\
+\
+Implement authenticated WebSocket events:\
+\
+\- message:new\
+\- message:updated\
+\- message:deleted\
+\- message:delivered\
+\- message:read\
+\- typing:start\
+\- typing:stop\
+\- user:online\
+\- user:offline\
+\- agent:reply\
+\- task:created\
+\- task:updated\
+\- task:completed\
+\- event:created\
+\- event:updated\
+\- notification:new\
+\
+Ensure only authorized users receive conversation events.\
+\
+\---\
+\
+\# 22. SECURITY\
+\
+Implement:\
+\
+\- Secure password hashing.\
+\- JWT authentication.\
+\- Resource-level authorization.\
+\- Conversation membership checks.\
+\- Group membership checks.\
+\- Rate limiting.\
+\- Input validation.\
+\- SQL injection protection.\
+\- XSS protection.\
+\- CSRF protection where appropriate.\
+\- Secure attachment handling.\
+\- Environment-based secrets.\
+\- AI context isolation.\
+\- Audit logging.\
+\- User data deletion controls.\
+\
+Do not claim end-to-end encryption unless actually implemented and tested.\
+\
+\---\
+\
+\# 23. TESTING\
+\
+Use Pytest and suitable frontend testing tools.\
+\
+Test:\
+\
+\- Authentication.\
+\- Authorization.\
+\- Private messaging.\
+\- Group messaging.\
+\- WebSocket delivery.\
+\- Message persistence.\
+\- Agent context.\
+\- Agent expiration.\
+\- Manual takeover.\
+\- Task extraction.\
+\- Person extraction.\
+\- Date interpretation.\
+\- Deadline handling.\
+\- Event extraction.\
+\- Duplicate detection.\
+\- Task assignment.\
+\- Completion tracking.\
+\- Reminder scheduling.\
+\- Notification delivery.\
+\- Group dashboard permissions.\
+\
+Critical requirement: normal messaging must continue working when AI is unavailable.\
+\
+\---\
+\
+\# 24. PROJECT FOLDER STRUCTURE\
+\
+Create:\
+\
+ChatMate-AI/\
+\
+frontend/\
+\- app/\
+\- components/\
+\- hooks/\
+\- services/\
+\- stores/\
+\- types/\
+\- utils/\
+\
+backend/\
+\- app/\
+&#x20; \- api/\
+&#x20; \- core/\
+&#x20; \- models/\
+&#x20; \- schemas/\
+&#x20; \- repositories/\
+&#x20; \- services/\
+&#x20; \- websocket/\
+&#x20; \- agents/\
+&#x20; \- extraction/\
+&#x20; \- tasks/\
+&#x20; \- events/\
+&#x20; \- reminders/\
+&#x20; \- notifications/\
+\- migrations/\
+\- tests/\
+\- requirements.txt\
+\
+infrastructure/\
+\- docker/\
+\- deployment/\
+\
+scripts/\
+\
+docs/\
+\- architecture.md\
+\- database-schema.md\
+\- api-documentation.md\
+\- setup-guide.md\
+\- testing-guide.md\
+\
+docker-compose.yml\
+.env.example\
+.gitignore\
+start-dev.ps1\
+stop-dev.ps1\
+setup.ps1\
+reset-database.ps1\
+seed-demo-data.ps1\
+README.md\
+\
+\---\
+\
+\# 25. DEVELOPMENT PHASES\
+\
+Develop incrementally.\
+\
+\### Phase 1: Foundation\
+\
+\- Project setup.\
+\- VS Code configuration.\
+\- Database.\
+\- Redis.\
+\- Authentication.\
+\- Initial UI.\
+\
+\### Phase 2: Messaging\
+\
+\- Contacts.\
+\- Private chats.\
+\- Real-time messages.\
+\- Groups.\
+\- Message status.\
+\- Attachments.\
+\
+\### Phase 3: AI agent\
+\
+\- Agent creation.\
+\- Context.\
+\- Rules.\
+\- AI processing.\
+\- Confidence validation.\
+\- Automatic replies.\
+\- Manual takeover.\
+\
+\### Phase 4: Task extraction\
+\
+\- Message classification.\
+\- Task detection.\
+\- Person extraction.\
+\- Deadline extraction.\
+\- Confirmation.\
+\- Database persistence.\
+\
+\### Phase 5: Task management\
+\
+\- Assignment.\
+\- Status tracking.\
+\- Shared dashboard.\
+\- Kanban.\
+\- Reminders.\
+\- Notifications.\
+\
+\### Phase 6: Events\
+\
+\- Date and time detection.\
+\- Event extraction.\
+\- Calendar.\
+\- Event confirmation.\
+\- Reminders.\
+\
+\### Phase 7: Smart assistant\
+\
+\- Conversation summaries.\
+\- Task queries.\
+\- Event queries.\
+\- Decision extraction.\
+\
+\### Phase 8: Testing and finalization\
+\
+\- Security.\
+\- Performance.\
+\- Automated testing.\
+\- Responsive design.\
+\- Documentation.\
+\- Local execution verification.\
+\
+\---\
+\
+\# 26. DEMO ENVIRONMENT\
+\
+Create three sample users:\
+\
+1\. Charan.\
+2\. Friend.\
+3\. Group Coordinator.\
+\
+Create:\
+\
+\- One private chat.\
+\- One group chat.\
+\- Sample conversations.\
+\- One configured AI agent.\
+\- Several extracted tasks.\
+\- Two upcoming events.\
+\- One completed task.\
+\- One overdue task.\
+\- Upcoming reminders.\
+\
+Allow users to log in through separate browser sessions.\
+\
+The demonstration must show:\
+\
+1\. Registration and login.\
+2\. Real-time private messaging.\
+3\. Group creation.\
+4\. AI agent configuration.\
+5\. Automatic reply.\
+6\. Task extraction.\
+7\. Person identification.\
+8\. Deadline identification.\
+9\. Task confirmation.\
+10\. Task assignment.\
+11\. Group task dashboard.\
+12\. Event extraction.\
+13\. Calendar display.\
+14\. Deadline reminder.\
+15\. Task completion and dashboard update.\
+\
+Demo data must be clearly identified as sample data and must not replace real database-backed functionality.\
+\
+\---\
+\
+\# 27. FINAL DELIVERABLES\
+\
+Provide:\
+\
+1\. Complete frontend source code.\
+2\. Complete backend source code.\
+3\. PostgreSQL database models.\
+4\. Database migrations.\
+5\. Real-time messaging.\
+6\. AI auto-reply agent.\
+7\. Smart task extraction.\
+8\. Smart event extraction.\
+9\. Task assignment and tracking.\
+10\. Shared group task dashboard.\
+11\. Calendar and events.\
+12\. Notifications and reminders.\
+13\. AI chat assistant.\
+14\. Docker configuration.\
+15\. Windows PowerShell scripts.\
+16\. Environment template.\
+17\. Demo accounts and seed data.\
+18\. Automated tests.\
+19\. API documentation.\
+20\. Complete README.\
+21\. VS Code installation guide.\
+22\. Troubleshooting guide.\
+23\. Architecture documentation.\
+\
+\---\
+\
+\# 28. STRICT CODING INSTRUCTIONS\
+\
+\- Write actual working code.\
+\- Do not build only static screens.\
+\- Connect every important UI action to a working API.\
+\- Persist data in PostgreSQL.\
+\- Use real WebSocket messaging.\
+\- Do not hardcode the primary chat data.\
+\- Do not use static task cards as the actual task system.\
+\- Do not leave buttons nonfunctional.\
+\- Do not invent missing task details.\
+\- Ask for confirmation when extraction is ambiguous.\
+\- Do not allow AI to access unrelated conversation contexts.\
+\- Keep messaging functional if AI fails.\
+\- Maintain clean modular code.\
+\- Write reusable components.\
+\- Handle errors correctly.\
+\- Add tests.\
+\- Update documentation.\
+\- Verify each feature before declaring it complete.\
+\
+\---\
+\
+\# 29. BEGIN IMPLEMENTATION\
+\
+Start by inspecting the local computer's development environment.\
+\
+Then:\
+\
+1\. Create the ChatMate-AI folder.\
+2\. Set up the Next.js frontend.\
+3\. Set up the FastAPI backend.\
+4\. Configure PostgreSQL and Redis.\
+5\. Create database migrations.\
+6\. Build the initial interface.\
+7\. Implement authentication.\
+8\. Implement real-time private messaging.\
+9\. Run the application locally.\
+10\. Verify that two users can exchange messages.\
+11\. Proceed with groups.\
+12\. Implement the AI auto-reply agent.\
+13\. Implement smart task and event extraction.\
+14\. Implement shared dashboards.\
+15\. Implement reminders.\
+16\. Test all modules.\
+17\. Complete documentation.\
+\
+Work module by module, create the actual files, run commands, inspect errors, and fix them before proceeding.\
+\
+Do not merely describe what needs to be done.\
+\
+\*\*FINAL SUCCESS CONDITION:\*\*\
+\
+Deliver a complete ChatMate AI application that runs locally on Windows 11 through VS Code.\
+\
+Frontend: http\://localhost:3000\
+\
+Backend: http\://localhost:8000\
+\
+API documentation: http\://localhost:8000/docs\
+\
+Users must be able to exchange real-time messages, create groups, configure personal AI agents, receive automatic replies, extract tasks and events from messages, assign responsibilities, track completion, view shared group dashboards, and receive deadline reminders.\
+\
+The application must retain data after restarting the computer or application.\
+\
+\*\*Build the actual working application, not just a demonstration UI.\*\*\
+\
+
+**Important instruction when using this prompt:** Start with Phase 1 and require the coding agent to run the application before moving to Phase 2. This is especially important because the project has several interconnected modules.
+
+Reload response

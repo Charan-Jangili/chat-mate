@@ -1,0 +1,6 @@
+{
+  "name": "ChatMate AI",
+  "description": "Real-time private and group messaging with phone-number friend lookup, personal AI auto-reply agents, smart task extraction, shared group dashboards, event detection, calendar, and smart reminders.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
